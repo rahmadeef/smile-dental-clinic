@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smile Dental Clinic | Appointment</title>
+    <meta name="description" content="Book an appointment at Smile Dental Clinic.">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <nav>
+          <a href="index.html">Smile Dental</a>
+          <button id="menuBtn">☰</button>
+          <ul id="navLinks">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="doctors.html">Doctors</a></li>
+      <li><a class="active" href="appointment.html">Appointment</a></li>
+      <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </nav>
+      </header>
+      <main>
+        <section>
+          <h1>Book an Appointment</h1>
+          <p>Fill the form and we will call you to confirm.</p>
+          <form>
+            <label>Your name</label>
+            <input type="text" placeholder="Full name" required>
+            <label>Phone</label>
+            <input type="tel" placeholder="01xxxxxxxxx" required>
+            <label>Service</label>
+            <select>
+              <option>Cleaning</option>
+              <option>Whitening</option>
+              <option>Implants</option>
+              <option>Braces</option>
+            </select>
+            <label>Date</label>
+            <input type="date" required>
+            <button type="submit">Book now</button>
+          </form>
+        </section>
+      </main>
+      <footer>
+        <p>Smile Dental Clinic - Alexandria</p>
+        <p>Open every day from 10 AM to 10 PM</p>
+        <p>&copy; 2026 Smile Dental. All rights reserved.</p>
+      </footer>
+      <script>
+        document.querySelector('form').addEventListener('submit', function(e) {
+          e.preventDefault();
+          alert('Thank you! Your appointment request was received.');
+          this.reset();
+        });
+        </script>
+</body>
+</html>
