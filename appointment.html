@@ -1,59 +1,95 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Smile Dental Clinic | Appointment</title>
-    <meta name="description" content="Book an appointment at Smile Dental Clinic.">
-    <link rel="stylesheet" href="css/style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Book Appointment | SmileCare Clinic</title>
+<meta name="description" content="Book your dental appointment at SmileCare Clinic online.">
+<link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-    <header>
-        <nav>
-          <a href="index.html">Smile Dental</a>
-          <button id="menuBtn">☰</button>
-          <ul id="navLinks">
-            <li><a href="index.html">Home</a></li>
-            <li><a href="services.html">Services</a></li>
-            <li><a href="doctors.html">Doctors</a></li>
-      <li><a class="active" href="appointment.html">Appointment</a></li>
-      <li><a href="contact.html">Contact</a></li>
-          </ul>
-        </nav>
-      </header>
-      <main>
-        <section>
-          <h1>Book an Appointment</h1>
-          <p>Fill the form and we will call you to confirm.</p>
-          <form>
-            <label>Your name</label>
-            <input type="text" placeholder="Full name" required>
-            <label>Phone</label>
-            <input type="tel" placeholder="01119204552" required>
-            <label>Service</label>
-            <select>
-              <option>Cleaning</option>
-              <option>Whitening</option>
-              <option>Implants</option>
-              <option>Braces</option>
-            </select>
-            <label>Date</label>
-            <input type="date" required>
-            <button type="submit">Book now</button>
-          </form>
-        </section>
-      </main>
-      <footer>
-        <p>Smile Dental Clinic - Alexandria</p>
-        <p>Open every day from 10 AM to 10 PM</p>
-        <p>&copy; 2026 Smile Dental. All rights reserved.</p>
-      </footer>
-      <script>
-        document.querySelector('form').addEventListener('submit', function(e) {
-          e.preventDefault();
-          alert('Thank you! Your appointment request was received.');
-          this.reset();
-        });
-        </script>
+<header>
+<div class="logo">SmileCare Clinic</div>
+<button id="menuBtn">&#9776;</button>
+<nav>
+<ul id="navLinks">
+  <li><a href="index.html">Home</a></li>
+<li><a href="services.html">Services</a></li>
+<li><a href="doctors.html">Doctors</a></li>
+<li><a href="contact.html">Contact</a></li>
+<li><a class="active" href="appointment.html">Appointment</a></li>
+</ul>
+</nav>
+</header>
+
+<main>
+<h1>Book Appointment</h1>
+<form id="bookingForm" novalidate>
+<label>Full Name</label>
+<input type="text" id="name" placeholder="Your full name">
+<small class="error" id="nameError"></small>
+
+<label>Email</label>
+<input type="email" id="email" placeholder="f1239@gamail.com">
+<small class="error" id="emailError"></small>
+
+<label>Phone</label>
+<input type="tel" id="phone" placeholder="01119204552">
+<small class="error" id="phoneError"></small>
+<label for="service">Service</label>
+<select id="service">
+<option value="">Choose a service</option>
+<option>Cleaning</option>
+<option>Whitening</option>
+<option>Braces</option>
+<option>Implants</option>
+<option>Root Canal</option>
+</select>
+<small class="error" id="serviceError"></small>
+<label for="date">Date</label>
+<input type="date" id="date">
+<small class="error" id="dateError"></small>
+
+<button type="submit">Book now</button>
+<p id="successMsg" class="success"></p>
+</form>
+</main>
+
+<footer>
+<p>&copy; 2026 SmileCare Clinic. All rights reserved.</p>
+</footer>
+
+<script>
+document.getElementById("bookingForm").addEventListener("submit", function(e) {
+e.preventDefault();
+let valid = true;
+
+function check(id, errorId, condition, message) {
+let value = document.getElementById(id).value.trim();
+let error = document.getElementById(errorId);
+if (!condition(value)) {
+error.textContent = message;
+valid = false;
+} else {
+error.textContent = "";
+}
+}
+
+check("name", "nameError", v => v.length >= 3, "Please enter your full name.");
+check("email", "emailError", v => /^[^ ]+@[^ ]+\.[a-z]{2,}$/i.test(v), "Please enter a valid email.");
+check("phone", "phoneError", v => /^[0-9]{10,15}$/.test(v), "Please enter a valid phone number.");
+check("service", "serviceError", v => v !== "", "Please choose a service.");
+check("date", "dateError", v => v !== "" && new Date(v) >= new Date(new Date().toDateString()), "Please choose a valid date.");
+
+let success = document.getElementById("successMsg");
+if (valid) {
+success.textContent = "Thank you! Your appointment request was received.";
+this.reset();
+} else {
+success.textContent = "";
+}
+});
+</script>
+<script src="js/main.js"></script>
 </body>
 </html>
